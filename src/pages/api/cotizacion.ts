@@ -251,11 +251,24 @@ export const POST: APIRoute = async ({ request }) => {
 			console.error('Resend rechazó el envío de una solicitud de cotización.', {
 				status: resendResponse.status,
 			});
-			return jsonResponse({ message: 'No se pudo enviar el correo. Intenta de nuevo más tarde.' }, 502);
+			const message =
+				resendResponse.status === 401
+					? 'Resend rechazó la clave API configurada. Revisa la clave del Worker.'
+					: resendResponse.status === 403
+						? 'Resend no autorizó el remitente. Verifica que bycalvo.live esté validado en Resend.'
+						: resendResponse.status === 429
+							? 'Resend limitó temporalmente los envíos. Intenta de nuevo más tarde.'
+							: resendResponse.status === 400 || resendResponse.status === 422
+								? 'Resend rechazó la solicitud. Verifica el remitente y que bycalvo.live esté validado.'
+								: 'El servicio de correo no pudo procesar la solicitud. Intenta de nuevo más tarde.';
+			return jsonResponse({ message }, 502);
 		}
 	} catch {
 		console.error('No se pudo conectar con Resend para enviar una cotización.');
-		return jsonResponse({ message: 'No se pudo enviar el correo. Intenta de nuevo más tarde.' }, 502);
+		return jsonResponse(
+			{ message: 'No se pudo conectar con Resend. Intenta de nuevo más tarde.' },
+			502,
+		);
 	}
 
 	return jsonResponse({ message: 'La solicitud se envió al proveedor de correo.' }, 200);

@@ -179,6 +179,7 @@ const whatsappNumber = ['52', '998', '232', '2202'].join('');
 			if (submitButton) submitButton.disabled = true;
 			if (status) status.textContent = 'Enviando tu solicitud por correo…';
 
+			let emailFailureMessage = 'No se pudo enviar el correo. Intenta de nuevo más tarde.';
 			try {
 				const response = await fetch('/api/cotizacion', {
 					method: 'POST',
@@ -199,7 +200,18 @@ const whatsappNumber = ['52', '998', '232', '2202'].join('');
 					}),
 				});
 
-				if (!response.ok) throw new Error('El servidor no pudo enviar la solicitud por correo.');
+				if (!response.ok) {
+					const errorBody: unknown = await response.json().catch(() => null);
+					if (
+						typeof errorBody === 'object' &&
+						errorBody !== null &&
+						'message' in errorBody &&
+						typeof errorBody.message === 'string'
+					) {
+						emailFailureMessage = errorBody.message;
+					}
+					throw new Error(`La solicitud de correo fue rechazada (HTTP ${response.status}).`);
+				}
 
 				if (status) {
 					status.textContent = opened
@@ -210,8 +222,8 @@ const whatsappNumber = ['52', '998', '232', '2202'].join('');
 				console.error('No se pudo enviar la solicitud de cotización por correo.', error);
 				if (status) {
 					status.textContent = opened
-						? 'No se pudo enviar el correo. WhatsApp se abrió; revisa el mensaje y envíalo si así lo deseas.'
-						: 'No se pudo enviar el correo. Si WhatsApp no se abrió, puedes usar el enlace que aparece abajo.';
+						? `${emailFailureMessage} WhatsApp se abrió; revisa el mensaje y envíalo si así lo deseas.`
+						: `${emailFailureMessage} Si WhatsApp no se abrió, puedes usar el enlace que aparece abajo.`;
 				}
 			} finally {
 				if (submitButton) submitButton.disabled = false;

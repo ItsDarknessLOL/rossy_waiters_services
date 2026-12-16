@@ -1,1 +1,1 @@
-{"name":"rossy_waiters_services","compatibilityDate":"2026-12-08","compatibilityFlags":["global_fetch_strictly_public"],"observability":{"enabled":true},"env":{"ASSETS":{"type":"assets"},"SESSION":{"type":"kv"},"IMAGES":{"type":"images"}}}
+{"name":"rossy_waiters_services","compatibilityDate":"2026-12-08","compatibilityFlags":["global_fetch_strictly_public"],"observability":{"enabled":true},"env":{"ASSETS":{"type":"assets"},"SESSION":{"type":"kv"},"IMAGES":{"type":"images"}},"manifest":{"type":"partial","mainModule":"entry.mjs","modules":{}}}

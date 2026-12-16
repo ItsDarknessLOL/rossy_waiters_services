@@ -9,9 +9,10 @@ npm install
 npm run dev
 npm run build
 npm run preview
+npm run deploy
 ```
 
-Las páginas se generan estáticamente y el endpoint de cotización se ejecuta como una ruta dinámica del Worker de Cloudflare, configurado en `astro.config.mjs` y `cloudflare.config.ts`.
+Las páginas se prerenderizan cuando es posible y las rutas de servidor se ejecutan en un Worker de Cloudflare. `npm run deploy` usa `cf deploy` para construir y desplegar la aplicación completa definida en `cloudflare.config.ts`; no despliegues solamente una carpeta de assets estáticos, porque eso omite las rutas de servidor y no admite el secreto de correo.
 
 ## Páginas
 
@@ -30,6 +31,8 @@ Las imágenes locales optimizadas se guardan en `public/imagenes/` y los videos 
 
 El formulario envía los datos de cotización a `rossywaitersservices@gmail.com` mediante el endpoint `/api/cotizacion` y Resend, y abre un enlace de WhatsApp para que la persona revise el mensaje y decida si lo envía. El endpoint valida los campos, exige solicitudes del mismo origen, limita el tamaño del cuerpo y usa un campo trampa básico contra bots. El número de destino no aparece como texto visible, pero un enlace directo de WhatsApp permite recuperarlo desde el código o las herramientas del navegador; no debe considerarse información secreta.
 
-En Cloudflare debe configurarse el Worker Secret `RESEND_API_KEY` con la clave de Resend. El remitente configurado es `rossy-services@bycalvo.live`; el dominio debe estar verificado en Resend para entregar mensajes. No expongas la clave al navegador ni la incluyas en el repositorio. Para reducir abuso de un endpoint público, configura además una regla de rate limiting de Cloudflare para `POST /api/cotizacion`.
+`cloudflare.config.ts` declara `RESEND_API_KEY` como binding secreto del Worker. Después de desplegar con `npm run deploy`, configura su valor en Cloudflare: Workers & Pages → `rossy_waiters_services` → Settings → Variables and Secrets → Add → Secret, con nombre `RESEND_API_KEY`. También puedes gestionarlo con `cf workers secrets update`.
+
+El remitente configurado es `rossy-services@bycalvo.live`; el dominio debe estar verificado en Resend para entregar mensajes. No expongas la clave al navegador ni la incluyas en el repositorio. Para reducir abuso de un endpoint público, configura además una regla de rate limiting de Cloudflare para `POST /api/cotizacion`.
 
 El correo de contacto y privacidad es `rossywaitersservices@gmail.com`. El domicilio para recibir notificaciones está incluido en los avisos legales. La política de cancelación y reembolso contempla una solicitud con al menos 48 horas de anticipación, pago por transferencia y servicio aún no iniciado, sin limitar derechos legales. El medio preferido de pago es efectivo al concluir el evento. El chat responde preguntas desde un catálogo estático local; no es un servicio de IA, no envía ni guarda mensajes y la página `/ayuda/` contiene las respuestas. Las cláusulas legales y comerciales deben corresponder a las prácticas reales y revisarse profesionalmente antes de aceptar contrataciones.
