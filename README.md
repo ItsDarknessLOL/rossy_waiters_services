@@ -31,7 +31,7 @@ Las imágenes locales optimizadas se guardan en `public/imagenes/` y los videos 
 
 El formulario envía los datos de cotización a `rossywaitersservices@gmail.com` mediante el endpoint `/api/cotizacion` y Resend, y abre un enlace de WhatsApp para que la persona revise el mensaje y decida si lo envía. El endpoint valida los campos, exige solicitudes del mismo origen, limita el tamaño del cuerpo y usa un campo trampa básico contra bots. El número de destino no aparece como texto visible, pero un enlace directo de WhatsApp permite recuperarlo desde el código o las herramientas del navegador; no debe considerarse información secreta.
 
-`cloudflare.config.ts` declara `RESEND_API_KEY` como binding secreto requerido. Configura su valor en Cloudflare: Workers & Pages → `rossy-waiters-services` → Settings → Variables and Secrets → Add → Secret, con nombre `RESEND_API_KEY`. El secreto debe estar presente antes de cada despliegue. También puedes gestionarlo con `cf workers secrets update`.
+`cloudflare.config.ts` declara el binding `SESSION` con el ID de la KV existente y `RESEND_API_KEY` como secreto requerido. Configura el secreto en Cloudflare: Workers & Pages → `rossy-waiters-services` → Settings → Variables and Secrets → Add → Secret, con nombre `RESEND_API_KEY`. Debe estar presente antes de cada despliegue. También puedes gestionarlo con `cf workers secrets update`.
 
 El remitente configurado es `rossy-services@bycalvo.live`; el dominio debe estar verificado en Resend para entregar mensajes. No expongas la clave al navegador ni la incluyas en el repositorio. Para reducir abuso de un endpoint público, configura además una regla de rate limiting de Cloudflare para `POST /api/cotizacion`.
 
