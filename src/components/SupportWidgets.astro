@@ -1,0 +1,239 @@
+---
+import { supportFaq } from '../data/support-faq';
+---
+
+<div class="support-widgets">
+	<section class="chatbot" aria-label="Chat de ayuda al cliente">
+		<div class="chatbot__panel" id="chatbot-panel" hidden>
+			<div class="chatbot__header">
+				<div>
+					<h2>Ayuda al cliente</h2>
+					<p>Respuestas locales; no se envían ni guardan tus preguntas.</p>
+				</div>
+				<button class="widget-icon-button" type="button" data-chat-close aria-label="Cerrar chat">×</button>
+			</div>
+			<div class="chatbot__body">
+				<p class="chatbot__welcome">
+					Hola. Puedo responder dudas frecuentes sobre servicios, cotizaciones, pagos y cancelaciones.
+					Para ver toda la información, visita <a href="/ayuda/">Ayuda al cliente</a>.
+				</p>
+				<div class="chatbot__quick-questions" aria-label="Preguntas frecuentes">
+					{supportFaq.slice(0, 4).map((faq) => (
+						<button type="button" data-chat-question={faq.question}>{faq.question}</button>
+					))}
+				</div>
+				<form class="chatbot__form" data-chat-form>
+					<label for="chatbot-question">Escribe una pregunta</label>
+					<div class="chatbot__input-row">
+						<input
+							id="chatbot-question"
+							name="question"
+							type="text"
+							autocomplete="off"
+							maxlength="240"
+							placeholder="¿Cómo solicito una cotización?"
+						/>
+						<button class="chatbot__send" type="submit" aria-label="Enviar pregunta">Enviar</button>
+					</div>
+				</form>
+				<p class="chatbot__answer" data-chat-answer aria-live="polite">
+					No incluyas información personal o financiera en el chat.
+				</p>
+			</div>
+		</div>
+		<button
+			class="floating-control chatbot__toggle"
+			type="button"
+			data-chat-toggle
+			aria-expanded="false"
+			aria-controls="chatbot-panel"
+			aria-label="Abrir ayuda al cliente"
+		>
+			<span aria-hidden="true">?</span>
+			<span>Ayuda</span>
+		</button>
+	</section>
+
+	<section class="accessibility" aria-label="Opciones de accesibilidad">
+		<div class="accessibility__panel" id="accessibility-panel" hidden>
+			<div class="accessibility__header">
+				<h2>Accesibilidad</h2>
+				<button class="widget-icon-button" type="button" data-accessibility-close aria-label="Cerrar opciones">×</button>
+			</div>
+			<div class="accessibility__options">
+				<button type="button" data-text-size="increase">Aumentar texto</button>
+				<button type="button" data-text-size="decrease">Reducir texto</button>
+				<button type="button" data-accessibility-toggle="highContrast" aria-pressed="false">Alto contraste</button>
+				<button type="button" data-accessibility-toggle="underlinedLinks" aria-pressed="false">Subrayar enlaces</button>
+				<button type="button" data-accessibility-toggle="reducedMotion" aria-pressed="false">Reducir movimiento</button>
+				<button type="button" data-accessibility-reset>Restablecer opciones</button>
+			</div>
+		</div>
+		<button
+			class="floating-control accessibility__toggle"
+			type="button"
+			data-accessibility-toggle-panel
+			aria-expanded="false"
+			aria-controls="accessibility-panel"
+			aria-label="Abrir opciones de accesibilidad"
+		>
+			<span aria-hidden="true">◉</span>
+			<span>Accesibilidad</span>
+		</button>
+	</section>
+
+	<button class="floating-control back-to-top" type="button" data-back-to-top aria-label="Volver arriba" hidden>
+		<span aria-hidden="true">↑</span>
+	</button>
+</div>
+
+<script>
+	import { supportFaq } from '../data/support-faq';
+
+	const chatPanel = document.querySelector<HTMLElement>('#chatbot-panel');
+	const chatToggle = document.querySelector<HTMLButtonElement>('[data-chat-toggle]');
+	const chatClose = document.querySelector<HTMLButtonElement>('[data-chat-close]');
+	const chatForm = document.querySelector<HTMLFormElement>('[data-chat-form]');
+	const chatInput = document.querySelector<HTMLInputElement>('#chatbot-question');
+	const chatAnswer = document.querySelector<HTMLElement>('[data-chat-answer]');
+	const backToTop = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+	const accessibilityPanel = document.querySelector<HTMLElement>('#accessibility-panel');
+	const accessibilityToggle = document.querySelector<HTMLButtonElement>('[data-accessibility-toggle-panel]');
+
+	function closeChat() {
+		chatPanel?.setAttribute('hidden', '');
+		chatToggle?.setAttribute('aria-expanded', 'false');
+		chatToggle?.setAttribute('aria-label', 'Abrir ayuda al cliente');
+		if (backToTop) backToTop.hidden = window.scrollY < 240;
+	}
+
+	chatToggle?.addEventListener('click', () => {
+		const isOpen = chatToggle.getAttribute('aria-expanded') === 'true';
+		chatToggle.setAttribute('aria-expanded', String(!isOpen));
+		chatToggle.setAttribute('aria-label', isOpen ? 'Abrir ayuda al cliente' : 'Cerrar ayuda al cliente');
+		chatPanel?.toggleAttribute('hidden', isOpen);
+		if (backToTop) backToTop.hidden = !isOpen || window.scrollY < 240;
+		if (!isOpen) {
+			accessibilityPanel?.setAttribute('hidden', '');
+			accessibilityToggle?.setAttribute('aria-expanded', 'false');
+			chatInput?.focus();
+		}
+	});
+
+	chatClose?.addEventListener('click', () => {
+		closeChat();
+		chatToggle?.focus();
+	});
+
+	function answerQuestion(question: string) {
+		const normalizedQuestion = question
+			.trim()
+			.toLocaleLowerCase('es-MX')
+			.normalize('NFD')
+			.replace(/[\u0300-\u036f]/g, '');
+		if (!normalizedQuestion || !chatAnswer) return;
+
+		const match = supportFaq
+			.map((faq) => {
+				const matchedKeywords = faq.keywords.filter((keyword) => {
+					const normalizedKeyword = keyword.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+					return normalizedQuestion.includes(normalizedKeyword);
+				});
+				return { faq, score: matchedKeywords.length * 10 + faq.priority };
+			})
+			.filter((result) => result.score > result.faq.priority)
+			.sort((first, second) => second.score - first.score)[0]?.faq;
+
+		chatAnswer.textContent = match
+			? match.answer
+			: 'No encontré una respuesta en mis preguntas frecuentes. Consulta la página de ayuda o escríbenos a rossywaitersservices@gmail.com.';
+	}
+
+	chatForm?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		if (chatInput) answerQuestion(chatInput.value);
+	});
+
+	document.querySelectorAll<HTMLButtonElement>('[data-chat-question]').forEach((button) => {
+		button.addEventListener('click', () => answerQuestion(button.dataset.chatQuestion ?? ''));
+	});
+
+	const textSizes = ['normal', 'large', 'larger'];
+	let textSizeIndex = 0;
+	document.querySelectorAll<HTMLButtonElement>('[data-text-size]').forEach((button) => {
+		button.addEventListener('click', () => {
+			textSizeIndex = Math.max(
+				0,
+				Math.min(textSizes.length - 1, textSizeIndex + (button.dataset.textSize === 'increase' ? 1 : -1)),
+			);
+			document.documentElement.dataset.textSize = textSizes[textSizeIndex];
+		});
+	});
+
+	document.querySelectorAll<HTMLButtonElement>('[data-accessibility-toggle]').forEach((button) => {
+		button.addEventListener('click', () => {
+			const option = button.dataset.accessibilityToggle;
+			if (!option) return;
+			const enabled = button.getAttribute('aria-pressed') !== 'true';
+			button.setAttribute('aria-pressed', String(enabled));
+			document.documentElement.dataset[option] = String(enabled);
+		});
+	});
+
+	document.querySelector('[data-accessibility-reset]')?.addEventListener('click', () => {
+		delete document.documentElement.dataset.textSize;
+		delete document.documentElement.dataset.highContrast;
+		delete document.documentElement.dataset.underlinedLinks;
+		delete document.documentElement.dataset.reducedMotion;
+		textSizeIndex = 0;
+		document.querySelectorAll<HTMLButtonElement>('[data-accessibility-toggle]').forEach((button) => {
+			button.setAttribute('aria-pressed', 'false');
+		});
+	});
+
+	accessibilityToggle?.addEventListener('click', () => {
+		const isOpen = accessibilityToggle.getAttribute('aria-expanded') === 'true';
+		accessibilityToggle.setAttribute('aria-expanded', String(!isOpen));
+		accessibilityPanel?.toggleAttribute('hidden', isOpen);
+		if (!isOpen) {
+			closeChat();
+			accessibilityPanel?.querySelector<HTMLButtonElement>('button')?.focus();
+		}
+	});
+
+	document.querySelector('[data-accessibility-close]')?.addEventListener('click', () => {
+		accessibilityPanel?.setAttribute('hidden', '');
+		accessibilityToggle?.setAttribute('aria-expanded', 'false');
+		accessibilityToggle?.focus();
+	});
+
+	backToTop?.addEventListener('click', () => {
+		window.scrollTo({
+			top: 0,
+			behavior:
+				document.documentElement.dataset.reducedMotion === 'true' ||
+				window.matchMedia('(prefers-reduced-motion: reduce)').matches
+					? 'auto'
+					: 'smooth',
+		});
+		backToTop.hidden = true;
+	});
+
+	window.addEventListener(
+		'scroll',
+		() => {
+			if (backToTop && chatToggle?.getAttribute('aria-expanded') !== 'true') {
+				backToTop.hidden = window.scrollY < 240;
+			}
+		},
+		{ passive: true },
+	);
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') {
+			closeChat();
+			accessibilityPanel?.setAttribute('hidden', '');
+			accessibilityToggle?.setAttribute('aria-expanded', 'false');
+		}
+	});
+</script>

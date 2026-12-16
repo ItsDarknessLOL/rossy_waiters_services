@@ -1,0 +1,174 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const whatsappNumber = ['52', '998', '232', '2202'].join('');
+---
+
+<SiteLayout
+	title="Cotiza tu evento | Rossy Waiters Services"
+	description="Cuéntanos sobre tu evento en Cancún y prepara una solicitud de cotización para enviar por WhatsApp."
+>
+	<PageHero
+		eyebrow="Cuéntanos tus planes"
+		title="Tu celebración"
+		accent="empieza aquí."
+		description="Completa los datos y revisa el mensaje antes de continuar a WhatsApp."
+		image="/imagenes/photo_5109885131253549914_y.jpg"
+		imageAlt="Mesa de celebración junto a la marina"
+	/>
+
+	<section class="quote-page section-wrap">
+		<div class="quote-page__intro">
+			<p class="eyebrow"><span></span> Solicitud de cotización</p>
+			<h2>Hablemos de<br /><em>tu evento.</em></h2>
+			<p>
+				Comparte lo esencial para preparar una propuesta. En WhatsApp podrás revisar y enviar el mensaje;
+				no se envía automáticamente desde este formulario.
+			</p>
+			<div class="quote-page__privacy">
+				<span aria-hidden="true">✦</span>
+				<p>
+					Tus respuestas no se guardan en este sitio. Al continuar, el mensaje se abrirá en WhatsApp
+					y quedará sujeto a sus condiciones. Consulta el
+					<a href="/legal/aviso-de-privacidad-simplificado/">aviso de privacidad simplificado</a>.
+				</p>
+			</div>
+		</div>
+
+		<form class="quote-form" data-quote-form data-whatsapp-number={whatsappNumber}>
+			<div class="quote-form__grid">
+				<label>
+					<span>Nombre *</span>
+					<input name="nombre" autocomplete="name" required maxlength="100" />
+				</label>
+				<label>
+					<span>Tu teléfono *</span>
+					<input name="telefono" type="tel" autocomplete="tel" required maxlength="30" />
+				</label>
+				<label>
+					<span>Correo electrónico <small>(opcional)</small></span>
+					<input name="correo" type="email" autocomplete="email" maxlength="160" />
+				</label>
+				<label>
+					<span>Tipo de evento *</span>
+					<select name="tipoEvento" required>
+						<option value="" selected disabled>Selecciona una opción</option>
+						<option>Boda</option>
+						<option>Quinceaños</option>
+						<option>Cumpleaños</option>
+						<option>Fiesta o celebración</option>
+						<option>Evento empresarial</option>
+						<option>Otro</option>
+					</select>
+				</label>
+				<label>
+					<span>Fecha del evento *</span>
+					<input name="fecha" type="date" required />
+				</label>
+				<label>
+					<span>Horario aproximado <small>(opcional)</small></span>
+					<input name="hora" type="time" />
+				</label>
+				<label>
+					<span>Número aproximado de invitados</span>
+					<input name="invitados" type="number" min="1" max="10000" inputmode="numeric" />
+				</label>
+				<label class="quote-form__full">
+					<span>Lugar o zona del evento *</span>
+					<input name="lugar" autocomplete="off" required maxlength="160" placeholder="Cancún, hotel, salón..." />
+				</label>
+				<label class="quote-form__full">
+					<span>¿Qué servicio necesitas?</span>
+					<select name="servicio">
+						<option value="" selected>Me gustaría recibir una recomendación</option>
+						<option value="meseros">Meseros</option>
+						<option value="bartenders">Bartenders</option>
+						<option value="capitan">Capitán de meseros</option>
+						<option value="multiple">Más de un servicio</option>
+					</select>
+				</label>
+				<label class="quote-form__full">
+					<span>Cuéntanos algún detalle adicional <small>(opcional)</small></span>
+					<textarea name="detalles" rows="4" maxlength="1000" placeholder="Horario aproximado, tipo de servicio u otra información útil"></textarea>
+				</label>
+			</div>
+
+			<label class="quote-form__consent">
+				<input name="privacidad" type="checkbox" required />
+				<span>
+					He leído el <a href="/legal/aviso-de-privacidad-simplificado/">aviso de privacidad</a> y
+					acepto que, al continuar, el mensaje y los datos incluidos se transmitirán a WhatsApp para
+					que yo pueda revisarlos y enviarlos.
+				</span>
+			</label>
+			<p class="quote-form__hint">
+				No incluyas datos sensibles, bancarios ni información personal de tus invitados. El número de
+				WhatsApp no se muestra como texto, pero el enlace de destino puede consultarse en el navegador.
+			</p>
+			<button class="button button--dark" type="submit">
+				Continuar en WhatsApp <span aria-hidden="true">↗</span>
+			</button>
+			<p class="quote-form__status" data-quote-status role="status" aria-live="polite"></p>
+			<a class="quote-form__fallback" data-quote-fallback target="_blank" rel="noopener noreferrer" hidden>
+				Abrir WhatsApp con tu solicitud
+			</a>
+		</form>
+	</section>
+
+	<script>
+		const form = document.querySelector<HTMLFormElement>('[data-quote-form]');
+		const status = document.querySelector<HTMLElement>('[data-quote-status]');
+		const fallback = document.querySelector<HTMLAnchorElement>('[data-quote-fallback]');
+		const requestedService = new URLSearchParams(window.location.search).get('servicio');
+		const serviceSelect = form?.querySelector<HTMLSelectElement>('select[name="servicio"]');
+		if (
+			requestedService &&
+			serviceSelect &&
+			Array.from(serviceSelect.options).some((option) => option.value === requestedService)
+		) {
+			serviceSelect.value = requestedService;
+		}
+
+		form?.addEventListener('submit', (event) => {
+			event.preventDefault();
+			if (!form.reportValidity()) return;
+
+			const values = new FormData(form);
+			const message = [
+				'Hola, quisiera cotizar un servicio para mi evento.',
+				`Nombre: ${values.get('nombre')}`,
+				`Teléfono: ${values.get('telefono')}`,
+				values.get('correo') ? `Correo: ${values.get('correo')}` : '',
+				`Tipo de evento: ${values.get('tipoEvento')}`,
+				`Fecha: ${values.get('fecha')}`,
+				values.get('hora') ? `Horario aproximado: ${values.get('hora')}` : '',
+				values.get('invitados') ? `Invitados aproximados: ${values.get('invitados')}` : '',
+				`Lugar o zona: ${values.get('lugar')}`,
+				values.get('servicio') ? `Servicio: ${values.get('servicio')}` : '',
+				values.get('detalles') ? `Detalles: ${values.get('detalles')}` : '',
+			]
+				.filter(Boolean)
+				.join('\n');
+
+			const number = form.dataset.whatsappNumber;
+			if (!number) {
+				if (status) status.textContent = 'No se pudo preparar WhatsApp. Intenta de nuevo más tarde.';
+				return;
+			}
+
+			const whatsappUrl = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+			const opened = window.open(whatsappUrl, '_blank');
+			if (opened) opened.opener = null;
+			if (status) {
+				status.textContent = opened
+					? 'WhatsApp se abrió en otra pestaña. Revisa el mensaje y envíalo cuando esté listo.'
+					: 'Si WhatsApp no se abrió, usa el enlace que aparece abajo.';
+			}
+			if (fallback) {
+				fallback.href = whatsappUrl;
+				fallback.hidden = Boolean(opened);
+			}
+		});
+	</script>
+</SiteLayout>

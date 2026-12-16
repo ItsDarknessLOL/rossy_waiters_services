@@ -1,0 +1,43 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<SiteLayout
+	title="Precios y paquetes | Rossy Waiters Services"
+	description="Consulta paquetes y solicita una cotización para tu evento en Cancún."
+>
+	<PageHero
+		eyebrow="Cotizaciones para cada celebración"
+		title="Tu evento merece"
+		accent="un buen plan."
+		description="Estamos preparando opciones de paquetes. Cuéntanos los detalles de tu celebración para solicitar información y una cotización."
+		image="/imagenes/photo_5109885131253549930_y.jpg"
+		imageAlt="Montaje de mesa y centro floral para una celebración"
+	>
+		<a class="button button--light" href="/cotizar/">Solicitar información y cotización <span aria-hidden="true">↗</span></a>
+	</PageHero>
+
+	<section class="packages-section section-wrap">
+		<div class="packages-section__heading">
+			<p class="eyebrow"><span></span> Próximamente</p>
+			<h2>Paquetes pensados<br /><em>para celebrar.</em></h2>
+			<p>
+				Estamos organizando opciones para distintos tipos de evento. Por ahora, cuéntanos qué
+				personal y servicio necesitas para preparar una cotización a la medida.
+			</p>
+			<a class="underlined-link" href="/servicios/">Conocer nuestros servicios <span aria-hidden="true">↗</span></a>
+		</div>
+		<div class="package-preview">
+			<span class="package-preview__ornament" aria-hidden="true">RW</span>
+			<p>Una propuesta<br /><em>a la medida.</em></p>
+			<span>MESEROS · BARTENDERS · CAPITANES</span>
+		</div>
+	</section>
+
+	<section class="closing-cta">
+		<p class="eyebrow eyebrow--light"><span></span> Tu fecha y tus necesidades</p>
+		<h2>Conversemos sobre<br /><em>tu cotización.</em></h2>
+		<a class="button button--light" href="/cotizar/">Cotizar mi evento <span aria-hidden="true">↗</span></a>
+	</section>
+</SiteLayout>
