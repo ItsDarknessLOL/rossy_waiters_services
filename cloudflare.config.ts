@@ -9,6 +9,7 @@ export default defineConfig({
 		entrypoint,
 		env: {
 			ASSETS: bindings.assets(),
+			RESEND_API_KEY: bindings.secret(),
 		},
 		observability: {
 			enabled: true,
