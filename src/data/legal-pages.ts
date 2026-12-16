@@ -108,7 +108,7 @@ export const legalPages: LegalPage[] = [
 				heading: 'Información que se utiliza',
 				paragraphs: [
 					'El formulario de cotización puede incluir nombre, teléfono, correo opcional, tipo y fecha del evento, número aproximado de invitados, ubicación y el mensaje que la persona decida compartir. No solicitamos datos personales sensibles.',
-					'El formulario se procesa en el navegador y prepara un mensaje para que la persona revise y, si así lo decide, lo envíe mediante WhatsApp. El sitio no almacena las respuestas del formulario en una base de datos ni las transmite a un servidor propio.',
+					'Al enviar el formulario, los datos se transmiten desde el sitio a Resend, proveedor de correo electrónico, para entregar la solicitud a Rossy Waiters Services en rossywaitersservices@gmail.com. El sitio no conserva las respuestas en una base de datos propia. Además, se prepara un mensaje de WhatsApp para que la persona lo revise y decida si lo envía.',
 					'El chat de ayuda compara temporalmente las preguntas con respuestas frecuentes incluidas localmente en la página. No envía ni almacena el texto de las preguntas en una base de datos; evita incluir información personal o financiera.',
 				],
 			},
@@ -116,7 +116,7 @@ export const legalPages: LegalPage[] = [
 				heading: 'Finalidades y terceros',
 				paragraphs: [
 					'La información se utiliza para responder solicitudes, preparar cotizaciones, coordinar servicios contratados, atender consultas y cumplir obligaciones legales. No se usa para enviar publicidad no solicitada.',
-					`Si la persona continúa a WhatsApp, el texto del mensaje y los datos incluidos se transmiten al servicio de Meta/WhatsApp, sujeto a sus propios términos y avisos. El video del carrusel se sirve desde este mismo sitio. Para privacidad y solicitudes ARCO: ${privacyContactEmail}.`,
+					`Para entregar la cotización solicitada, los datos del formulario se transmiten mediante Resend al correo de Rossy Waiters Services. Si la persona decide enviar el mensaje preparado, sus datos también se transmiten a Meta/WhatsApp, sujeto a los términos y avisos de esos proveedores. Para privacidad y solicitudes ARCO: ${privacyContactEmail}.`,
 				],
 			},
 			{
@@ -169,16 +169,17 @@ export const legalPages: LegalPage[] = [
 			{
 				heading: 'IV. Tratamiento del formulario y transferencias',
 				paragraphs: [
-					'El formulario se ejecuta en el dispositivo de la persona. Al elegir “Continuar en WhatsApp”, los datos incorporados al mensaje se transfieren al servicio de WhatsApp operado por Meta Platforms, Inc. o sus afiliadas para que la persona pueda revisar y enviar el mensaje. La persona puede cancelar antes de enviarlo.',
+					'Al enviar el formulario y otorgar el consentimiento correspondiente, los datos proporcionados se transmiten desde el sitio a Resend, proveedor de envío de correo, para entregar la solicitud a Rossy Waiters Services en rossywaitersservices@gmail.com y atenderla. El sitio no almacena las respuestas en una base de datos propia.',
+					'El formulario también prepara un mensaje con esos datos para WhatsApp. La persona puede revisarlo y cancelar; solo si decide enviarlo, el contenido se transmite al servicio de WhatsApp operado por Meta Platforms, Inc. o sus afiliadas. El mensaje de WhatsApp no se envía automáticamente.',
 					'El enlace de WhatsApp contiene el texto del mensaje como parámetro de la URL; por ello puede quedar temporalmente en el historial o registros del navegador y ser tratado por WhatsApp conforme a sus políticas. El número de destino también forma parte del enlace aunque no se muestre como texto visible en la página.',
 					'El chat de ayuda compara temporalmente las preguntas con respuestas frecuentes almacenadas en el código de esta página. El sitio no envía ni guarda las preguntas del chat; no incluyas datos personales, financieros o sensibles.',
-					'No se realizan transferencias para publicidad. Si para una contratación se requiere compartir información con un recinto u otro proveedor, se informará previamente y se limitará a lo necesario, conforme a la ley.',
+					'Resend y los proveedores de alojamiento pueden tratar datos técnicos conforme a sus propios avisos y condiciones. No se realizan envíos para publicidad. Si para una contratación se requiere compartir información con un recinto u otro proveedor, se informará previamente y se limitará a lo necesario, conforme a la ley.',
 				],
 			},
 			{
 				heading: 'V. Conservación y seguridad',
 				paragraphs: [
-					'El sitio no guarda los datos del formulario en una base de datos. Una vez enviado el mensaje, las comunicaciones de cotización o contratación podrán conservarse durante el tiempo necesario para dar seguimiento al servicio y cumplir obligaciones legales, fiscales o para atender controversias.',
+					'El sitio no guarda los datos del formulario en una base de datos propia. La solicitud se transmite a Resend y al correo de contacto para su entrega y atención; las comunicaciones recibidas podrán conservarse durante el tiempo necesario para dar seguimiento al servicio y cumplir obligaciones legales, fiscales o para atender controversias. Resend puede tratar registros técnicos conforme a sus propias políticas y condiciones.',
 					'Se aplican medidas razonables de protección y acceso limitado. Ningún medio de transmisión por Internet o servicio de mensajería puede garantizar seguridad absoluta.',
 				],
 			},
@@ -225,10 +226,10 @@ export const legalPages: LegalPage[] = [
 				],
 			},
 			{
-				heading: 'WhatsApp y consentimiento',
+				heading: 'Correo, WhatsApp y consentimiento',
 				paragraphs: [
-					'El formulario prepara un mensaje en tu dispositivo; no se envía hasta que tú lo revises y confirmes en WhatsApp. Al continuar, el texto del mensaje se transmite a WhatsApp/Meta y puede aparecer en la URL o el historial del navegador. La página no guarda las respuestas del formulario.',
-					'Puedes cancelar el proceso antes de enviar el mensaje. Al continuar, autorizas el tratamiento necesario para atender tu solicitud y el envío voluntario a WhatsApp. Consulta el aviso integral para conocer transferencias, conservación, derechos ARCO y el procedimiento para ejercerlos.',
+					'Al enviar el formulario, los datos se transmiten por correo mediante Resend a Rossy Waiters Services para atender la solicitud; el sitio no los conserva en una base de datos propia. También se prepara un mensaje de WhatsApp para que lo revises. Solo si decides enviarlo, el contenido se transmite a WhatsApp/Meta y puede aparecer en la URL o el historial del navegador.',
+					'El consentimiento del formulario autoriza el envío de la solicitud por correo y la preparación del mensaje de WhatsApp. Puedes cerrar o no enviar el mensaje de WhatsApp; esto no cancela el envío por correo iniciado al enviar el formulario. Consulta el aviso integral para conocer proveedores, conservación, derechos ARCO y el procedimiento para ejercerlos.',
 				],
 			},
 			{
@@ -406,13 +407,13 @@ export const legalPages: LegalPage[] = [
 				heading: 'Cookies del sitio',
 				paragraphs: [
 					'Actualmente el sitio no utiliza cookies propias de analítica ni de publicidad, y no guarda preferencias de seguimiento. El proveedor de alojamiento puede utilizar almacenamiento técnico necesario para proteger o entregar el sitio.',
-					'El formulario de cotización no guarda respuestas en cookies ni en una base de datos del sitio. Solo prepara un enlace para que la persona continúe a WhatsApp.',
+					'El formulario de cotización no guarda respuestas en cookies ni en una base de datos propia. Al enviarlo, la solicitud se transmite por correo mediante Resend y también se prepara un enlace de WhatsApp para que la persona revise el mensaje.',
 				],
 			},
 			{
 				heading: 'Contenido de terceros',
 				paragraphs: [
-					'El video del carrusel se aloja en este mismo sitio y no incorpora un reproductor de video de terceros. Al abrir WhatsApp desde el formulario, el navegador se comunica con Meta/WhatsApp, que opera según sus propios términos y avisos.',
+					'El video del carrusel se aloja en este mismo sitio y no incorpora un reproductor de video de terceros. El formulario utiliza Resend para entregar solicitudes por correo; si la persona abre y envía el mensaje de WhatsApp, su navegador se comunica con Meta/WhatsApp. Cada proveedor opera según sus propios términos y avisos.',
 					'El navegador y el proveedor de alojamiento pueden usar almacenamiento técnico necesario para entregar y proteger el sitio. Configurar el navegador para bloquear almacenamiento puede afectar algunas funciones.',
 				],
 			},

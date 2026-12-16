@@ -7,13 +7,13 @@ const whatsappNumber = ['52', '998', '232', '2202'].join('');
 
 <SiteLayout
 	title="Cotiza tu evento | Rossy Waiters Services"
-	description="Cuéntanos sobre tu evento en Cancún y prepara una solicitud de cotización para enviar por WhatsApp."
+	description="Cuéntanos sobre tu evento en Cancún: recibimos tu solicitud por correo y podrás revisarla también en WhatsApp."
 >
 	<PageHero
 		eyebrow="Cuéntanos tus planes"
 		title="Tu celebración"
 		accent="empieza aquí."
-		description="Completa los datos y revisa el mensaje antes de continuar a WhatsApp."
+		description="Completa los datos para enviarnos tu solicitud por correo y revisa el mensaje antes de continuar a WhatsApp."
 		image="/imagenes/photo_5109885131253549914_y.jpg"
 		imageAlt="Mesa de celebración junto a la marina"
 	/>
@@ -23,14 +23,15 @@ const whatsappNumber = ['52', '998', '232', '2202'].join('');
 			<p class="eyebrow"><span></span> Solicitud de cotización</p>
 			<h2>Hablemos de<br /><em>tu evento.</em></h2>
 			<p>
-				Comparte lo esencial para preparar una propuesta. En WhatsApp podrás revisar y enviar el mensaje;
-				no se envía automáticamente desde este formulario.
+				Comparte lo esencial para preparar una propuesta. La solicitud se enviará a nuestro correo y
+				podrás revisar el mensaje antes de decidir si lo envías también por WhatsApp.
 			</p>
 			<div class="quote-page__privacy">
 				<span aria-hidden="true">✦</span>
 				<p>
-					Tus respuestas no se guardan en este sitio. Al continuar, el mensaje se abrirá en WhatsApp
-					y quedará sujeto a sus condiciones. Consulta el
+					Tus respuestas no se guardan en una base de datos de este sitio. Al enviar el formulario,
+					los datos se transmitirán por correo a Rossy Waiters Services mediante Resend y se abrirá
+					un mensaje de WhatsApp para que lo revises. Consulta el
 					<a href="/legal/aviso-de-privacidad-simplificado/">aviso de privacidad simplificado</a>.
 				</p>
 			</div>
@@ -94,20 +95,27 @@ const whatsappNumber = ['52', '998', '232', '2202'].join('');
 				</label>
 			</div>
 
+			<div class="quote-form__honeypot" aria-hidden="true">
+				<label for="quote-website">Deja este campo vacío</label>
+				<input id="quote-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+			</div>
+
 			<label class="quote-form__consent">
 				<input name="privacidad" type="checkbox" required />
 				<span>
 					He leído el <a href="/legal/aviso-de-privacidad-simplificado/">aviso de privacidad</a> y
-					acepto que, al continuar, el mensaje y los datos incluidos se transmitirán a WhatsApp para
-					que yo pueda revisarlos y enviarlos.
+					acepto que mis datos se envíen por correo a Rossy Waiters Services mediante Resend para
+					atender mi solicitud. También autorizo que se prepare un mensaje de WhatsApp para revisarlo;
+					solo se transmitirá a WhatsApp si decido enviarlo desde esa aplicación.
 				</span>
 			</label>
 			<p class="quote-form__hint">
-				No incluyas datos sensibles, bancarios ni información personal de tus invitados. El número de
-				WhatsApp no se muestra como texto, pero el enlace de destino puede consultarse en el navegador.
+				No incluyas datos sensibles, bancarios ni información personal de tus invitados. La solicitud
+				se envía por correo al enviar este formulario; el número de WhatsApp no se muestra como texto,
+				pero el enlace de destino puede consultarse en el navegador.
 			</p>
-			<button class="button button--dark" type="submit">
-				Continuar en WhatsApp <span aria-hidden="true">↗</span>
+			<button class="button button--dark" type="submit" data-quote-submit>
+				Enviar solicitud y abrir WhatsApp <span aria-hidden="true">↗</span>
 			</button>
 			<p class="quote-form__status" data-quote-status role="status" aria-live="polite"></p>
 			<a class="quote-form__fallback" data-quote-fallback target="_blank" rel="noopener noreferrer" hidden>
@@ -130,11 +138,14 @@ const whatsappNumber = ['52', '998', '232', '2202'].join('');
 			serviceSelect.value = requestedService;
 		}
 
-		form?.addEventListener('submit', (event) => {
+		form?.addEventListener('submit', async (event) => {
 			event.preventDefault();
 			if (!form.reportValidity()) return;
 
 			const values = new FormData(form);
+			const submitButton = form.querySelector<HTMLButtonElement>('[data-quote-submit]');
+			if (submitButton?.disabled) return;
+
 			const message = [
 				'Hola, quisiera cotizar un servicio para mi evento.',
 				`Nombre: ${values.get('nombre')}`,
@@ -160,14 +171,50 @@ const whatsappNumber = ['52', '998', '232', '2202'].join('');
 			const whatsappUrl = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 			const opened = window.open(whatsappUrl, '_blank');
 			if (opened) opened.opener = null;
-			if (status) {
-				status.textContent = opened
-					? 'WhatsApp se abrió en otra pestaña. Revisa el mensaje y envíalo cuando esté listo.'
-					: 'Si WhatsApp no se abrió, usa el enlace que aparece abajo.';
-			}
 			if (fallback) {
 				fallback.href = whatsappUrl;
 				fallback.hidden = Boolean(opened);
+			}
+
+			if (submitButton) submitButton.disabled = true;
+			if (status) status.textContent = 'Enviando tu solicitud por correo…';
+
+			try {
+				const response = await fetch('/api/cotizacion', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						nombre: values.get('nombre'),
+						telefono: values.get('telefono'),
+						correo: values.get('correo'),
+						tipoEvento: values.get('tipoEvento'),
+						fecha: values.get('fecha'),
+						hora: values.get('hora'),
+						invitados: values.get('invitados'),
+						lugar: values.get('lugar'),
+						servicio: values.get('servicio'),
+						detalles: values.get('detalles'),
+						website: values.get('website'),
+						consentimiento: values.get('privacidad') === 'on',
+					}),
+				});
+
+				if (!response.ok) throw new Error('El servidor no pudo enviar la solicitud por correo.');
+
+				if (status) {
+					status.textContent = opened
+						? 'Solicitud enviada a nuestro servicio de correo. WhatsApp se abrió en otra pestaña; revisa el mensaje y envíalo si así lo deseas.'
+						: 'Solicitud enviada a nuestro servicio de correo. Si WhatsApp no se abrió, usa el enlace que aparece abajo.';
+				}
+			} catch (error) {
+				console.error('No se pudo enviar la solicitud de cotización por correo.', error);
+				if (status) {
+					status.textContent = opened
+						? 'No se pudo enviar el correo. WhatsApp se abrió; revisa el mensaje y envíalo si así lo deseas.'
+						: 'No se pudo enviar el correo. Si WhatsApp no se abrió, puedes usar el enlace que aparece abajo.';
+				}
+			} finally {
+				if (submitButton) submitButton.disabled = false;
 			}
 		});
 	</script>

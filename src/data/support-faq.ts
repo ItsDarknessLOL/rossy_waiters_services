@@ -16,8 +16,36 @@ export const supportFaq: SupportFaq[] = [
 	{
 		question: '¿Cómo solicito una cotización?',
 		answer:
-			'Completa el formulario de cotización con la fecha, tipo de evento y datos de contacto. El sitio prepara un mensaje para que lo revises y decidas si deseas enviarlo por WhatsApp.',
+			'Completa el formulario con tus datos de contacto y la información del evento. Al enviarlo, recibimos la solicitud por correo y se abre un mensaje de WhatsApp para que lo revises; tú decides si también lo envías desde esa aplicación.',
 		keywords: ['cotizar', 'cotización', 'cotizacion', 'reservar', 'contratar', 'whatsapp', 'evento'],
+		priority: 3,
+	},
+	{
+		question: '¿En qué zonas trabajan?',
+		answer:
+			'Atendemos eventos en Cancún y sus alrededores. Comparte la ubicación o zona en el formulario para confirmar si podemos cubrir tu evento.',
+		keywords: ['zona', 'zonas', 'ubicación', 'ubicacion', 'cobertura', 'fuera', 'alrededores', 'lugar'],
+		priority: 3,
+	},
+	{
+		question: '¿Qué información debo incluir?',
+		answer:
+			'Indica el tipo y fecha del evento, horario aproximado, número de invitados, lugar y servicio que necesitas. No incluyas datos bancarios, información sensible ni datos personales de tus invitados.',
+		keywords: ['información', 'informacion', 'datos', 'formulario', 'incluir', 'invitados', 'detalles'],
+		priority: 3,
+	},
+	{
+		question: '¿Enviar el formulario confirma una reservación?',
+		answer:
+			'No. Enviar una solicitud no confirma disponibilidad ni reserva personal. La contratación se confirma por escrito mediante una cotización aceptada con el alcance, fecha, personal, precio final y condiciones.',
+		keywords: ['reservación', 'reservacion', 'reserva', 'confirmar', 'contrato', 'contratación', 'contratacion', 'disponibilidad'],
+		priority: 4,
+	},
+	{
+		question: '¿El sitio envía mi solicitud por correo?',
+		answer:
+			'Sí. Al enviar el formulario, tus datos se transmiten por correo a Rossy Waiters Services mediante Resend para atender la solicitud. También se abre WhatsApp con un mensaje para que lo revises; solo se transmite a WhatsApp si decides enviarlo.',
+		keywords: ['correo', 'email', 'resend', 'datos', 'privacidad', 'envía', 'envia', 'mensaje'],
 		priority: 3,
 	},
 	{
@@ -51,7 +79,7 @@ export const supportFaq: SupportFaq[] = [
 	{
 		question: '¿Cómo contacto al equipo?',
 		answer:
-			'Escribe a rossywaitersservices@gmail.com o envía una solicitud desde la página de cotización. El formulario no guarda tus datos; tú revisas el mensaje antes de continuar a WhatsApp.',
+			'Escribe a rossywaitersservices@gmail.com o envía una solicitud desde la página de cotización. El formulario transmite la solicitud por correo y prepara un mensaje de WhatsApp que puedes revisar antes de decidir si también lo envías.',
 		keywords: ['contacto', 'correo', 'email', 'ayuda', 'hablar', 'whatsapp'],
 		priority: 1,
 	},
