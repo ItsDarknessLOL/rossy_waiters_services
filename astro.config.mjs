@@ -7,6 +7,8 @@ import cloudflare from '@astrojs/cloudflare';
 
 import sitemap from '@astrojs/sitemap';
 
+import indexnow from 'astro-indexnow';
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://rossy.bycalvo.live',
@@ -15,5 +17,10 @@ export default defineConfig({
   },
 
   adapter: cloudflare(),
-  integrations: [sitemap()]
+  integrations: [
+    sitemap(),
+    indexnow({
+      key: '228db6c9c802423380c218ad0dfeb2f8'
+    })
+  ]
 });

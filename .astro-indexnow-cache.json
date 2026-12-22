@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "entries": {
+    "https://rossy.bycalvo.live/acerca-de": "sha256:bce308af800d6a3f68666ec1c2df277da4e5813d22d7f0e80723289fc39dad4e",
+    "https://rossy.bycalvo.live/ayuda": "sha256:2ccfd1748e9cb6386b5ead20f45fbc443d68068d97e36c7239acd80b9097cbda",
+    "https://rossy.bycalvo.live/cotizar": "sha256:2a86b3dc0417a35206a81e21adc5543d54b2f6fcbcdcc48792cb59a4fb566c6f",
+    "https://rossy.bycalvo.live/galeria-de-fotos": "sha256:b4d5ee8e1ce7c45a0fbfa01f30f62925b1f8e9e395f28141727ff86e9643ac3b",
+    "https://rossy.bycalvo.live/": "sha256:46b9afa5811247e428a7ba4316e614e3bb317c65b1479b67d8f25f4e1ffa069e",
+    "https://rossy.bycalvo.live/legal/aviso-de-privacidad-integral": "sha256:5baee0b73408503e30dda6c2633901c12ed9cdbe45db21151341d02b90d6e570",
+    "https://rossy.bycalvo.live/legal/aviso-de-privacidad-simplificado": "sha256:51eda8e3c69255fd1ee59a08e9c106d59b9ca83fff33d230e5903171770920f8",
+    "https://rossy.bycalvo.live/legal/aviso-legal": "sha256:bd9b8096dbdf51285e920c724b5c6020e428ef331e6159baf139e4d883f2e3a9",
+    "https://rossy.bycalvo.live/legal/aviso-legal-identificacion": "sha256:9b03f93b1346aba5367683a36e165dd9506209bd442f53e98f56363107987b4e",
+    "https://rossy.bycalvo.live/legal/confidencialidad": "sha256:fe0687a55d771683d9f1a411954bd7aedc2b89425a62abbeb372b850bb06209f",
+    "https://rossy.bycalvo.live/legal/politica-de-cookies": "sha256:3baee13c5a929d6da6fef07d09b34da3918087a65accfa318acabb86d6bb9d69",
+    "https://rossy.bycalvo.live/legal/politica-de-privacidad": "sha256:dd27d3336576662343a5216f3adb21785832e689f3387f56cdbf18d6b46978e8",
+    "https://rossy.bycalvo.live/legal/politica-de-reembolso": "sha256:3dc0221b0e982dd984e2452395a80c036bc25a783b31914b7f31f1cb2a6fe0ed",
+    "https://rossy.bycalvo.live/legal/terminos-de-contratacion": "sha256:b8d60fd4fa549b8b3b3e87dafd41d2fd8d1bae60aa7257c33ce1ac60bf950771",
+    "https://rossy.bycalvo.live/legal/terminos-de-uso-de-imagenes": "sha256:600eb1697751635ac556c674dfef4dcb82105ee15aba78a66de1151afcba34bd",
+    "https://rossy.bycalvo.live/legal/terminos-y-condiciones": "sha256:c3da8150a11141f122b1f5af5e2bf39f2932473d119fc844be6cf422d2ec4b81",
+    "https://rossy.bycalvo.live/servicios": "sha256:9030e6a1b9c2480a7234c26974b64b1049871efdca28a192e94bb17d71029a46"
+  }
+}
