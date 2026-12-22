@@ -1382,7 +1382,6 @@ button {
 
 .service-details h2,
 .contributors-section h2,
-.packages-section h2,
 .gallery-page__intro h2,
 .founder-section h2,
 .mission-grid h2,
@@ -1398,7 +1397,6 @@ button {
 
 .service-details h2 em,
 .contributors-section h2 em,
-.packages-section h2 em,
 .gallery-page__intro h2 em,
 .founder-section h2 em,
 .mission-grid h2 em,
@@ -1806,62 +1804,6 @@ button {
 	text-underline-offset: 3px;
 }
 
-.packages-section {
-	display: grid;
-	min-height: 500px;
-	grid-template-columns: 1fr 0.9fr;
-	gap: 5rem;
-	align-items: center;
-	padding-block: 7rem;
-}
-
-.packages-section__heading > p:not(.eyebrow) {
-	max-width: 460px;
-	margin: 1.2rem 0 1.4rem;
-	color: var(--color-muted);
-	font-size: 0.84rem;
-	line-height: 1.8;
-}
-
-.package-preview {
-	position: relative;
-	display: flex;
-	min-height: 340px;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	overflow: hidden;
-	background: #e9d8d1;
-	text-align: center;
-}
-
-.package-preview > p {
-	z-index: 1;
-	margin: 0;
-	font-family: var(--font-display);
-	font-size: 3.1rem;
-	line-height: 1;
-}
-
-.package-preview > p em {
-	color: #956f65;
-}
-
-.package-preview > span:last-child {
-	z-index: 1;
-	margin-top: 1.3rem;
-	color: #7d6962;
-	font-size: 0.55rem;
-	letter-spacing: 0.17em;
-}
-
-.package-preview__ornament {
-	position: absolute;
-	color: rgb(255 255 255 / 34%);
-	font-family: var(--font-display);
-	font-size: 18rem;
-}
-
 .quote-page {
 	display: grid;
 	grid-template-columns: 0.75fr 1.25fr;
@@ -2216,7 +2158,6 @@ button {
 	.service-details__grid,
 	.founder-section,
 	.contributors-section,
-	.packages-section,
 	.quote-page {
 		grid-template-columns: 1fr;
 		gap: 2.5rem;
@@ -2278,7 +2219,6 @@ button {
 
 	.content-section,
 	.gallery-page,
-	.packages-section,
 	.quote-page {
 		padding-block: 4.8rem;
 	}
@@ -2386,7 +2326,6 @@ button {
 
 	.mission-grid h2,
 	.contributors-section h2,
-	.packages-section h2,
 	.gallery-page__intro h2,
 	.quote-page__intro h2,
 	.service-details h2 {
@@ -2400,10 +2339,6 @@ button {
 	.photo-wall__item,
 	.photo-wall__item--tall {
 		height: 370px;
-	}
-
-	.package-preview {
-		min-height: 280px;
 	}
 
 	.quote-form {

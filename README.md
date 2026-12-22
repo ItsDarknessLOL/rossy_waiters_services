@@ -19,7 +19,6 @@ Las páginas se prerenderizan cuando es posible y las rutas de servidor se ejecu
 - `/`: presentación general y carrusel del hero.
 - `/servicios/`: servicios y enlaces para solicitar información y cotización.
 - `/galeria-de-fotos/`: fotografías del equipo y de montajes.
-- `/precios/`: información de paquetes, en preparación.
 - `/acerca-de/`: información de Rossy y del equipo.
 - `/cotizar/`: formulario que envía la solicitud por correo y prepara un mensaje revisable para WhatsApp.
 - `/ayuda/`: preguntas frecuentes y opciones para atención al cliente.

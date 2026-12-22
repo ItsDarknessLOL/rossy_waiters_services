@@ -40,6 +40,8 @@ const serviceLinks = [
 		<meta name="viewport" content="width=device-width" />
 		<meta name="theme-color" content="#fbfaf8" />
 		<meta name="description" content={description} />
+		<link rel="canonical" href={Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 	</head>
@@ -174,7 +176,6 @@ const serviceLinks = [
 							<a href="/">Inicio</a>
 							<a href="/servicios/">Servicios</a>
 							<a href="/galeria-de-fotos/">Galería de fotos</a>
-							<a href="/precios/">Precios y paquetes</a>
 							<a href="/acerca-de/">Acerca de</a>
 							<a href="/cotizar/">Cotizar</a>
 							<a href="/ayuda/">Ayuda al cliente</a>
