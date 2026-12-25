@@ -84,6 +84,7 @@ button {
 	padding: 0 clamp(1.5rem, 6.4vw, 7rem);
 	background: var(--color-paper);
 	transform: translateY(0);
+	overflow: hidden;
 	transition:
 		transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
 		background-color 240ms ease,
@@ -93,11 +94,55 @@ button {
 	border-bottom: 1px solid transparent;
 }
 
+.site-header::after {
+	content: '';
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 3px;
+	background: linear-gradient(90deg, transparent 8%, #c6a15b 32%, #f3d88a 50%, #c6a15b 68%, transparent 92%);
+	box-shadow: 0 -2px 10px rgb(198 161 91 / 38%);
+	opacity: 0;
+	transform: scaleX(0);
+	transform-origin: left;
+	pointer-events: none;
+}
+
+.site-header.is-page-changing::after {
+	animation: navbar-gold-sweep 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes navbar-gold-sweep {
+	0% {
+		opacity: 0;
+		transform: scaleX(0);
+		transform-origin: left;
+	}
+	22% {
+		opacity: 1;
+	}
+	55% {
+		opacity: 1;
+		transform: scaleX(1);
+		transform-origin: left;
+	}
+	56% {
+		transform-origin: right;
+	}
+	100% {
+		opacity: 0;
+		transform: scaleX(0);
+		transform-origin: right;
+	}
+}
+
 .site-header.is-scrolled {
-	border-bottom-color: rgb(233 229 224 / 72%);
-	background: rgb(251 250 248 / 78%);
+	border-bottom-color: rgb(238 169 188 / 82%);
+	background: rgb(246 181 196 / 88%);
 	backdrop-filter: blur(14px);
 	-webkit-backdrop-filter: blur(14px);
+	box-shadow: 0 8px 28px rgb(167 125 114 / 12%);
 }
 
 .site-header.is-hidden {
@@ -178,6 +223,19 @@ button {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.75rem;
+}
+
+.brand__logo {
+	display: block;
+	width: 52px;
+	height: 52px;
+	padding: 3px;
+	border: 2px solid #f2a9ba;
+	border-radius: 50%;
+	background: #f2a9ba;
+	box-sizing: border-box;
+	object-fit: cover;
+	box-shadow: 0 4px 14px rgb(167 125 114 / 16%);
 }
 
 .brand__monogram {
@@ -825,9 +883,9 @@ button {
 	background: var(--color-paper);
 }
 
-.brand--footer .brand__monogram {
-	width: 38px;
-	height: 38px;
+.brand--footer .brand__logo {
+	width: 46px;
+	height: 46px;
 }
 
 .site-footer > p,
@@ -1029,17 +1087,9 @@ button {
 }
 
 @media (max-width: 560px) {
-	.brand__monogram {
-		width: 39px;
-		height: 39px;
-	}
-
-	.brand__name {
-		font-size: 0.72rem;
-	}
-
-	.brand__name span {
-		font-size: 0.49rem;
+	.brand__logo {
+		width: 46px;
+		height: 46px;
 	}
 
 	.hero {

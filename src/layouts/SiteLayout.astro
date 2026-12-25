@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { businessAddress, legalPages } from '../data/legal-pages';
 import SupportWidgets from '../components/SupportWidgets.astro';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
 	title?: string;
@@ -36,7 +37,9 @@ const serviceLinks = [
 <html lang="es-MX">
 	<head>
 		<meta charset="UTF-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="theme-color" content="#fbfaf8" />
 		<meta name="description" content={description} />
@@ -44,13 +47,13 @@ const serviceLinks = [
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<ClientRouter />
 	</head>
 	<body>
 		<a class="skip-link" href="#contenido">Saltar al contenido</a>
 		<header class="site-header">
 			<a class="brand" href="/" aria-label="Rossy Waiters Services, inicio">
-				<span class="brand__monogram" aria-hidden="true">R<span>W</span></span>
-				<span class="brand__name">ROSSY <span>WAITERS SERVICES</span></span>
+				<img class="brand__logo" src="/favicon.ico" alt="" width="52" height="52" />
 			</a>
 
 			<button
@@ -164,8 +167,7 @@ const serviceLinks = [
 					<div class="site-footer__main">
 						<div class="site-footer__brand">
 							<a class="brand brand--footer" href="/" aria-label="Rossy Waiters Services, inicio">
-								<span class="brand__monogram" aria-hidden="true">R<span>W</span></span>
-								<span class="brand__name">ROSSY <span>WAITERS SERVICES</span></span>
+								<img class="brand__logo" src="/favicon.ico" alt="" width="46" height="46" />
 							</a>
 							<p>Momentos especiales, atendidos con detalle.</p>
 							<p>Cancún, Quintana Roo, México.</p>
@@ -211,120 +213,168 @@ const serviceLinks = [
 		<SupportWidgets />
 
 		<script>
-			const siteHeader = document.querySelector<HTMLElement>('.site-header');
-			const menuToggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-			const floatingMenuToggle = document.querySelector<HTMLButtonElement>('[data-floating-menu-toggle]');
-			const quickActions = document.querySelector<HTMLElement>('[data-nav-quick-actions]');
-			const siteMenu = document.querySelector<HTMLDialogElement>('[data-site-menu]');
-			const menuCloseButton = document.querySelector<HTMLButtonElement>('[data-menu-close]');
-			let lastScrollY = window.scrollY;
+			let navigationController: AbortController | undefined;
 			let hideHeaderTimeout = 0;
 			let menuOpener: HTMLButtonElement | null = null;
 
-			const showHeader = () => {
+			const showPageTransitionEffect = () => {
+				const siteHeader = document.querySelector<HTMLElement>('.site-header');
+				siteHeader?.classList.remove('is-page-changing');
+				void siteHeader?.offsetWidth;
+				siteHeader?.classList.add('is-page-changing');
+			};
+
+			document.addEventListener('astro:before-preparation', showPageTransitionEffect);
+			document.addEventListener('astro:after-swap', () => {
+				window.setTimeout(() => {
+					document.querySelector<HTMLElement>('.site-header')?.classList.remove('is-page-changing');
+				}, 750);
+			});
+
+			const initializeNavigation = () => {
+				navigationController?.abort();
 				window.clearTimeout(hideHeaderTimeout);
 				hideHeaderTimeout = 0;
-				siteHeader?.classList.remove('is-hidden');
-				quickActions?.setAttribute('inert', '');
-			};
+				navigationController = new AbortController();
+				const { signal } = navigationController;
 
-			const setMenuExpanded = (isExpanded: boolean) => {
-				[menuToggle, floatingMenuToggle].forEach((button) => {
-					button?.setAttribute('aria-expanded', String(isExpanded));
-					button?.setAttribute(
-						'aria-label',
-						isExpanded ? 'Cerrar menú de navegación' : 'Abrir menú de navegación',
-					);
-				});
-			};
-
-			const openSiteMenu = (opener: HTMLButtonElement | null) => {
-				window.clearTimeout(hideHeaderTimeout);
-				hideHeaderTimeout = 0;
-				menuOpener = opener;
-				if (!siteMenu?.open) siteMenu?.showModal();
-				setMenuExpanded(true);
-				menuCloseButton?.focus();
-			};
-
-			const closeSiteMenu = () => {
-				if (siteMenu?.open) siteMenu.close();
-			};
-
-			siteMenu?.addEventListener('close', () => {
-				setMenuExpanded(false);
-				menuOpener?.focus();
+				const siteHeader = document.querySelector<HTMLElement>('.site-header');
+				const menuToggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+				const floatingMenuToggle = document.querySelector<HTMLButtonElement>('[data-floating-menu-toggle]');
+				const quickActions = document.querySelector<HTMLElement>('[data-nav-quick-actions]');
+				const siteMenu = document.querySelector<HTMLDialogElement>('[data-site-menu]');
+				const menuCloseButton = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+				let lastScrollY = window.scrollY;
 				menuOpener = null;
-			});
 
-			siteMenu?.addEventListener('keydown', (event) => {
-				if (event.key === 'Escape') {
-					event.preventDefault();
-					closeSiteMenu();
-				}
-			});
+				const showHeader = () => {
+					window.clearTimeout(hideHeaderTimeout);
+					hideHeaderTimeout = 0;
+					siteHeader?.classList.remove('is-hidden');
+					quickActions?.setAttribute('inert', '');
+				};
 
-			siteMenu?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
-				link.addEventListener('click', closeSiteMenu);
-			});
+				const setMenuExpanded = (isExpanded: boolean) => {
+					[menuToggle, floatingMenuToggle].forEach((button) => {
+						button?.setAttribute('aria-expanded', String(isExpanded));
+						button?.setAttribute(
+							'aria-label',
+							isExpanded ? 'Cerrar menú de navegación' : 'Abrir menú de navegación',
+						);
+					});
+				};
 
-			menuCloseButton?.addEventListener('click', closeSiteMenu);
+				const openSiteMenu = (opener: HTMLButtonElement | null) => {
+					window.clearTimeout(hideHeaderTimeout);
+					hideHeaderTimeout = 0;
+					menuOpener = opener;
+					if (!siteMenu?.open) siteMenu?.showModal();
+					setMenuExpanded(true);
+					menuCloseButton?.focus();
+				};
 
-			siteMenu?.addEventListener('click', (event) => {
-				if (event.target === siteMenu) closeSiteMenu();
-			});
+				const closeSiteMenu = () => {
+					if (siteMenu?.open) siteMenu.close();
+				};
 
-			menuToggle?.addEventListener('click', () => {
-				if (siteMenu?.open) closeSiteMenu();
-				else openSiteMenu(menuToggle);
-			});
+				siteMenu?.addEventListener(
+					'close',
+					() => {
+						setMenuExpanded(false);
+						menuOpener?.focus();
+						menuOpener = null;
+					},
+					{ signal },
+				);
 
-			floatingMenuToggle?.addEventListener('click', () => {
-				if (siteMenu?.open) closeSiteMenu();
-				else openSiteMenu(floatingMenuToggle);
-			});
+				siteMenu?.addEventListener(
+					'keydown',
+					(event) => {
+						if (event.key === 'Escape') {
+							event.preventDefault();
+							closeSiteMenu();
+						}
+					},
+					{ signal },
+				);
 
-			window.addEventListener(
-				'scroll',
-				() => {
-					const currentScrollY = window.scrollY;
-					const scrollDelta = currentScrollY - lastScrollY;
-					lastScrollY = currentScrollY;
-					siteHeader?.classList.toggle('is-scrolled', currentScrollY > 2);
+				siteMenu?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
+					link.addEventListener('click', closeSiteMenu, { signal });
+				});
 
-					if (currentScrollY <= 2) {
-						showHeader();
-						return;
-					}
+				menuCloseButton?.addEventListener('click', closeSiteMenu, { signal });
 
-					if (siteMenu?.open) return;
+				siteMenu?.addEventListener(
+					'click',
+					(event) => {
+						if (event.target === siteMenu) closeSiteMenu();
+					},
+					{ signal },
+				);
 
-					if (scrollDelta > 0) {
-						if (
-							hideHeaderTimeout ||
-							menuToggle?.getAttribute('aria-expanded') === 'true'
-						) {
+				menuToggle?.addEventListener(
+					'click',
+					() => {
+						if (siteMenu?.open) closeSiteMenu();
+						else openSiteMenu(menuToggle);
+					},
+					{ signal },
+				);
+
+				floatingMenuToggle?.addEventListener(
+					'click',
+					() => {
+						if (siteMenu?.open) closeSiteMenu();
+						else openSiteMenu(floatingMenuToggle);
+					},
+					{ signal },
+				);
+
+				window.addEventListener(
+					'scroll',
+					() => {
+						const currentScrollY = window.scrollY;
+						const scrollDelta = currentScrollY - lastScrollY;
+						lastScrollY = currentScrollY;
+						siteHeader?.classList.toggle('is-scrolled', currentScrollY > 2);
+
+						if (currentScrollY <= 2) {
+							showHeader();
 							return;
 						}
 
-						hideHeaderTimeout = window.setTimeout(() => {
-							hideHeaderTimeout = 0;
+						if (siteMenu?.open) return;
+
+						if (scrollDelta > 0) {
 							if (
-								window.scrollY > 2 &&
-								menuToggle?.getAttribute('aria-expanded') !== 'true' &&
-								!siteHeader?.contains(document.activeElement)
+								hideHeaderTimeout ||
+								menuToggle?.getAttribute('aria-expanded') === 'true'
 							) {
-								siteHeader?.classList.add('is-hidden');
-								quickActions?.removeAttribute('inert');
+								return;
 							}
-						}, 600);
-					} else if (scrollDelta < 0) {
-						window.clearTimeout(hideHeaderTimeout);
-						hideHeaderTimeout = 0;
-					}
-				},
-				{ passive: true },
-			);
+
+							hideHeaderTimeout = window.setTimeout(() => {
+								hideHeaderTimeout = 0;
+								if (
+									window.scrollY > 2 &&
+									menuToggle?.getAttribute('aria-expanded') !== 'true' &&
+									!siteHeader?.contains(document.activeElement)
+								) {
+									siteHeader?.classList.add('is-hidden');
+									quickActions?.removeAttribute('inert');
+								}
+							}, 600);
+						} else if (scrollDelta < 0) {
+							window.clearTimeout(hideHeaderTimeout);
+							hideHeaderTimeout = 0;
+						}
+					},
+					{ passive: true, signal },
+				);
+			};
+
+			initializeNavigation();
+			document.addEventListener('astro:page-load', initializeNavigation);
 		</script>
 	</body>
 </html>
